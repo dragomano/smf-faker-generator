@@ -10,16 +10,16 @@
   ],
   "license": "MIT",
   "require": {
-    "php": "^8.3",
+    "php": "^8.4",
     "ext-pdo": "*",
-    "bugo/moonshine-fontawesome-field": "^2.1",
+    "bugo/moonshine-fontawesome-field": "^3.0",
     "bugo/pexels-laravel": "^0.1",
     "guzzlehttp/guzzle": "^7.10",
     "laravel/framework": "^13",
     "moonshine/ace": "^1.0",
-    "moonshine/apexcharts": "^1.2",
+    "moonshine/apexcharts": "^3.1",
     "moonshine/easymde": "^2.0",
-    "moonshine/moonshine": "^4.11",
+    "moonshine/moonshine": "^5.0",
     "moonshine/ru": "^1.0",
     "moonshine/tinymce": "^2.0",
     "spatie/laravel-db-snapshots": "^2.10"
@@ -27,7 +27,7 @@
   "require-dev": {
     "barryvdh/laravel-debugbar": "^4.2",
     "beyondcode/laravel-query-detector": "^2.3",
-    "bugo/fa-icon-builder": "^0.4",
+    "bugo/fa-icon-builder": "^0.5",
     "fakerphp/faker": "^1.24",
     "laravel/tinker": "^3.0",
     "nunomaduro/collision": "^8.9",
@@ -51,8 +51,12 @@
       "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
       "@php artisan package:discover --ansi"
     ],
+    "publish-assets": "@php artisan vendor:publish --tag=laravel-assets --force --ansi",
+    "post-install-cmd": [
+      "@publish-assets"
+    ],
     "post-update-cmd": [
-      "@php artisan vendor:publish --tag=laravel-assets --ansi"
+      "@publish-assets"
     ],
     "post-root-package-install": [
       "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""

@@ -25,4 +25,44 @@ class MembergroupResourceTest extends TestCase
 
         $this->assertSame('Moderator', $names[Membergroup::MODERATOR] ?? null);
     }
+
+    public function test_cannot_delete_the_moderator_group(): void
+    {
+        Membergroup::factory()->create(['id_group' => Membergroup::MODERATOR]);
+
+        $this->deleteJson(route('moonshine.crud.destroy', [
+            'resourceUri' => app(MembergroupResource::class)->getUriKey(),
+            'resourceItem' => Membergroup::MODERATOR,
+        ]))->assertForbidden();
+
+        $this->assertDatabaseHas('membergroups', ['id_group' => Membergroup::MODERATOR]);
+    }
+
+    public function test_rejects_bulk_deletion_that_includes_the_moderator_group(): void
+    {
+        Membergroup::factory()->create(['id_group' => Membergroup::MODERATOR]);
+        $group = Membergroup::factory()->create();
+
+        $this->deleteJson(route('moonshine.crud.massDelete', [
+            'resourceUri' => app(MembergroupResource::class)->getUriKey(),
+        ]), ['ids' => [$group->getKey(), Membergroup::MODERATOR]])->assertForbidden();
+
+        $this->assertDatabaseHas('membergroups', ['id_group' => Membergroup::MODERATOR]);
+        $this->assertModelExists($group);
+    }
+
+    public function test_can_bulk_delete_other_groups(): void
+    {
+        Membergroup::factory()->create(['id_group' => Membergroup::MODERATOR]);
+        $groups = Membergroup::factory()->count(2)->create();
+
+        $this->deleteJson(route('moonshine.crud.massDelete', [
+            'resourceUri' => app(MembergroupResource::class)->getUriKey(),
+        ]), ['ids' => $groups->modelKeys()])->assertOk();
+
+        foreach ($groups as $group) {
+            $this->assertModelMissing($group);
+        }
+        $this->assertDatabaseHas('membergroups', ['id_group' => Membergroup::MODERATOR]);
+    }
 }

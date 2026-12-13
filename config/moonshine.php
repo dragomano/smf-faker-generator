@@ -19,7 +19,7 @@ use MoonShine\Laravel\Pages\ProfilePage;
 
 return [
     'translation' => env('MOONSHINE_TITLE', 'MoonShine'),
-    'logo' => env('MOONSHINE_LOGO'),
+    'logo' => env('MOONSHINE_LOGO', '/logo.svg'),
     'logo_small' => env('MOONSHINE_LOGO_SMALL'),
 
     // Default flags
@@ -73,8 +73,7 @@ return [
     ],
 
     // Layout, pages, forms
-    'layout' => App\MoonShine\Layouts\MoonShineLayout::class,
-    //'layout' => \App\MoonShine\Layouts\CustomLayout::class,
+    'layout' => App\MoonShine\Layouts\CustomLayout::class,
 
     'forms' => [
         'login' => LoginForm::class,
@@ -82,8 +81,7 @@ return [
     ],
 
     'pages' => [
-        'dashboard' => App\MoonShine\Pages\Dashboard::class,
-        //'dashboard' => \App\MoonShine\Pages\CustomDashboard::class,
+        'dashboard' => App\MoonShine\Pages\CustomDashboard::class,
         'profile' => ProfilePage::class,
         'login' => LoginPage::class,
         'error' => ErrorPage::class,

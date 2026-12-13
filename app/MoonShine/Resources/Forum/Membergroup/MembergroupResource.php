@@ -10,6 +10,7 @@ use App\MoonShine\Resources\Forum\Membergroup\Pages\FormPage;
 use App\MoonShine\Resources\Forum\Membergroup\Pages\IndexPage;
 use MoonShine\Laravel\Resources\ModelResource;
 use MoonShine\Support\Attributes\Icon;
+use MoonShine\Support\Enums\Ability;
 
 #[Icon('user-group')]
 /**
@@ -35,6 +36,15 @@ class MembergroupResource extends ModelResource
     public function search(): array
     {
         return ['group_name', 'description'];
+    }
+
+    protected function isCan(Ability $ability): bool
+    {
+        if ($ability === Ability::DELETE && (int) $this->getItem()?->getKey() === Membergroup::MODERATOR) {
+            return false;
+        }
+
+        return parent::isCan($ability);
     }
 
     protected function pages(): array

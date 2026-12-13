@@ -2,6 +2,8 @@
 
 This package is designed to populate database tables with fake SMF and Light Portal data.
 
+The project requires PHP 8.4 or newer and Composer 2.
+
 ### Usage
 
 * Extract the package files into any directory.
