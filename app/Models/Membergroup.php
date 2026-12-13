@@ -10,6 +10,9 @@ class Membergroup extends Model
 {
     use HasFactory;
 
+    /** The group of board moderators. SMF grants it on its own, so it is never assigned to members. */
+    public const MODERATOR = 3;
+
     public $timestamps = false;
 
     protected $primaryKey = 'id_group';
@@ -24,5 +27,10 @@ class Membergroup extends Model
     public function members(): HasMany
     {
         return $this->hasMany(Member::class, 'id_group', 'id_group');
+    }
+
+    public function scopeAssignable($query)
+    {
+        return $query->where('id_group', '!=', self::MODERATOR);
     }
 }

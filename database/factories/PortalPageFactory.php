@@ -15,7 +15,8 @@ class PortalPageFactory extends Factory
     {
         return [
             'category_id' => fn() => PortalCategory::inRandomOrder()->value('category_id'),
-            'author_id' => fn() => Member::inRandomOrder()->value('id_member'),
+            // The eager loaded "group" relation needs columns that are not selected here.
+            'author_id' => fn() => Member::query()->withoutEagerLoads()->inRandomOrder()->value('id_member'),
             'slug' => fake()->unique()->slug,
             'type' => fake()->randomElement(['bbc', 'html', 'markdown']),
             'entry_type' => fake()->randomElement(['default', 'internal', 'draft']),

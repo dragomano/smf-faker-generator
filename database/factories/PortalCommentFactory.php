@@ -16,7 +16,8 @@ class PortalCommentFactory extends Factory
     {
         return [
             'page_id' => fn() => PortalPage::inRandomOrder()->value('page_id'),
-            'author_id' => fn() => Member::inRandomOrder()->value('id_member'),
+            // The eager loaded "group" relation needs columns that are not selected here.
+            'author_id' => fn() => Member::query()->withoutEagerLoads()->inRandomOrder()->value('id_member'),
             'created_at' => fake()->dateTimeBetween('-3 years', '-1 week')->getTimestamp(),
         ];
     }

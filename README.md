@@ -5,10 +5,15 @@ This package is designed to populate database tables with fake SMF and Light Por
 ### Usage
 
 * Extract the package files into any directory.
-* Get the API on the website https://www.pexels.com/api/api-key/ (for generating random images).
+* Create a `.env` file:
+
+    `php -r "file_exists('.env') || copy('.env.example', '.env');"`
+
+    `php artisan key:generate`
+
 * Configure the database connection parameters in the `.env` file (see the example in `.env.example`).
-* Specify `PEXELS_API_KEY` there.
-* Select what to generate in the `database/seeders/DatabaseSeeder.php` file.
+* Specify `PEXELS_API_KEY` there (you can get a key at https://www.pexels.com/api/key/).
+* Select what to generate in the `database/seeders/DatabaseSeeder.php` file (comment out the unnecessary).
 * Run the following commands in the console:
 
     `composer install`

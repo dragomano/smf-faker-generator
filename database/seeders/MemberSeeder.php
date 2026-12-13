@@ -19,10 +19,10 @@ class MemberSeeder extends Seeder
             'email_address' => 'admin@test.com',
         ]);
 
-        $groups = collect(Membergroup::where('id_group', '!=', 1)->get());
+        $groupIds = Membergroup::whereNotIn('id_group', [1, 2, 3])->pluck('id_group');
 
         Member::factory(50)
-            ->sequence(fn() => ['id_group' => $groups->random()])
+            ->sequence(fn() => ['id_group' => $groupIds->random()])
             ->create();
     }
 }

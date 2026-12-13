@@ -9,7 +9,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class Member extends Authenticatable
 {
@@ -45,6 +47,17 @@ class Member extends Authenticatable
     protected $hidden = [
         'passwd',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $member) {
+            if ((int) $member->id_group === Membergroup::MODERATOR) {
+                throw ValidationException::withMessages([
+                    'id_group' => __('base.group_moderator_forbidden'),
+                ]);
+            }
+        });
+    }
 
     public function getDateRegisteredAttribute($value): ?Carbon
     {
@@ -83,6 +96,6 @@ class Member extends Authenticatable
 
     public static function getHashedPassword(string $name, string $password): string
     {
-        return password_hash(Str::lower($name) . $password, PASSWORD_BCRYPT);
+        return Hash::driver('bcrypt')->make(Str::lower($name) . $password);
     }
 }

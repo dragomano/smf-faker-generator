@@ -112,6 +112,7 @@ return [
     'title_max' => 'Title may not be greater than :max characters',
     'content_required' => 'Content is required',
     'description_max' => 'Description may not be greater than :max characters',
+    'group_moderator_forbidden' => 'The Moderator group cannot be assigned to members',
 
     'param_name_required' => 'Parameter name is required',
     'param_name_max' => 'Parameter name may not be greater than :max characters',

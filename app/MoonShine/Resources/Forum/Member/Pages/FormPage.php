@@ -3,6 +3,7 @@
 namespace App\MoonShine\Resources\Forum\Member\Pages;
 
 use App\MoonShine\Resources\Forum\Membergroup\MembergroupResource;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\Rule;
 use MoonShine\Contracts\Core\TypeCasts\DataWrapperContract;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
@@ -41,7 +42,8 @@ class FormPage extends BaseFormPage
                             'group_name',
                             MembergroupResource::class
                         )
-                            ->searchable(),
+                            ->searchable()
+                            ->valuesQuery(fn (Builder $query) => $query->assignable()),
 
                         Email::make(__('base.email'), 'email_address')
                             ->copy()
